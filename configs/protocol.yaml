@@ -1,0 +1,83 @@
+version: "4.3.0"
+labels: [Emulsion, Oil, Oil-platform, Sheen, Ship, Unknown]
+oil: 1
+schedules:
+  ablations: [A, B, C, D, E, F, G, H]
+  seeds: [0, 1, 2, 3, 4]
+  test: [A, F, v5s, cbam, v9c, rtdetr]
+  port: [A, F]
+train:
+  epochs: 300
+  batch: 2
+  imgsz: 640
+  optimizer: SGD
+  lr0: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  amp: true
+  deterministic: true
+  pretrained: false
+  cos_lr: false
+  close_mosaic: 10
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  # Optimizer and data augmentation
+  lrf: 0.01
+  warmup_momentum: 0.8
+  nesterov: true
+  clip_grad_norm: 10.0
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  mosaic: 1.0
+  translate: 0.1
+  scale: 0.5
+wiou:
+  alpha: 1.9
+  delta: 3.0
+  half_life_batches: 7000
+  initial_mean: 1.0
+evaluation:
+  candidate_floor: 0.001
+  nms_iou: 0.70
+  # Match ten IoUs 0.50 .. 0.95. Fitness uses eligible validation classes.
+  fitness: [0.1, 0.9]
+  max_det: 300
+  # The external split has a single oil mask class.
+  port_policy: Oil-only
+  port_operating_point: smoothed_Oil_F1_peak
+  # Rendering only. Use --display to change the figure filter.
+  display_floor: 0.15
+  smoothing: 0.1
+  operating_point: smoothed_mean_annotated_class_F1_peak
+gradcam:
+  layer: 15
+  target: maximum_pre_nms_oil_score
+  normalization: per_image_positive_max
+benchmark:
+  warmup: 10
+  repeats: 50
+  blocks: 3
+statistics:
+  t_critical: 2.776
+  comparisons:
+    F-A: {F: 1, A: -1}
+    F-D: {F: 1, D: -1}
+    F-E: {F: 1, E: -1}
+    E-B-C+A: {E: 1, B: -1, C: -1, A: 1}
+    F-G-H+D: {F: 1, G: -1, H: -1, D: 1}
+    C-A: {C: 1, A: -1}
+    E-A: {E: 1, A: -1}
+    E-B: {E: 1, B: -1}
+    E-C: {E: 1, C: -1}
+    G-D: {G: 1, D: -1}
+    H-D: {H: 1, D: -1}
+    F-G: {F: 1, G: -1}
+    F-H: {F: 1, H: -1}
+    G-B: {G: 1, B: -1}
+    H-C: {H: 1, C: -1}
+    B-A: {B: 1, A: -1}
+    D-A: {D: 1, A: -1}

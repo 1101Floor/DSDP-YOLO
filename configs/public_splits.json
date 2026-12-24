@@ -1,0 +1,45 @@
+{
+  "names": [
+    "Emulsion",
+    "Oil",
+    "Oil-platform",
+    "Sheen",
+    "Ship",
+    "Unknown"
+  ],
+  "oil_index": 1,
+  "splits": {
+    "train": {
+      "counts": [
+        2370,
+        1098,
+        1555
+      ],
+      "hash": "c14080c4a00783093e95cd729fa066f97302a45b0191683167b27c9fa6d15079"
+    },
+    "valid": {
+      "counts": [
+        675,
+        320,
+        471
+      ],
+      "hash": "0db915f3be055a35717d2ae826633ad86a575f031bf24507749361fde10252b7"
+    },
+    "test": {
+      "counts": [
+        343,
+        166,
+        201
+      ],
+      "hash": "d889568e0a66bf0d23a179325d89771e4ba07482fa00cffb0e4076e953fd7ec5"
+    },
+    "port": {
+      "counts": [
+        254,
+        202,
+        216
+      ],
+      "hash": "3f8e949644f8e53567be55462aee890346ed122cc30e1ae6fe15794fd8f89fac"
+    }
+  }
+}
