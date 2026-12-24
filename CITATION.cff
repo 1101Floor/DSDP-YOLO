@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the exact archived software version and the underlying public datasets when reusing this implementation."
+title: "DSDP-YOLO for UAV-Based Marine Oil Spill Monitoring Using Dynamic Snake Convolution and Dual-Path Multiscale Attention"
+type: software
+version: "4.3.0"
+authors:
+  - family-names: Qi
+    given-names: Yun
+  - family-names: Zuo
+    given-names: Yi
+  - family-names: Sun
+    given-names: Pengbo
+license: AGPL-3.0-only
+abstract: "Training, evaluation, visualization and paired analysis for UAV-based oil spill detection."
+keywords:
+  - object detection
+  - marine oil monitoring
+  - UAV imagery
+  - LADOS
+  - reproducibility

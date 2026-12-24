@@ -1,0 +1,18 @@
+# The model factory resolves these names using the pinned local Ultralytics install.
+# Channels below are final post-scaling widths. No second YAML width/depth scaling.
+necks:
+  base: {up: B5, channels: [384, 192, 384, 576], repeats: 2}
+  full: {up: U5, channels: [288, 88, 288, 576], repeats: 1}
+models:
+  A: {family: v8m, hdsb: false, dpma: false, wiou: false, neck: base, name: YOLOv8m}
+  B: {family: v8m, hdsb: true,  dpma: false, wiou: false, neck: base, name: YOLOv8m+HDSB}
+  C: {family: v8m, hdsb: false, dpma: true,  wiou: false, neck: base, name: YOLOv8m+DPMA}
+  D: {family: v8m, hdsb: false, dpma: false, wiou: true,  neck: base, name: YOLOv8m+WIoUv3}
+  E: {family: v8m, hdsb: true,  dpma: true,  wiou: false, neck: base, name: YOLOv8m+HDSB+DPMA}
+  F: {family: v8m, hdsb: true,  dpma: true,  wiou: true,  neck: full, name: DSDP-YOLO}
+  G: {family: v8m, hdsb: true,  dpma: false, wiou: true,  neck: base, name: YOLOv8m+HDSB+WIoUv3}
+  H: {family: v8m, hdsb: false, dpma: true,  wiou: true,  neck: base, name: YOLOv8m+DPMA+WIoUv3}
+  cbam: {family: v8m, hdsb: false, dpma: false, wiou: false, cbam: true, neck: base, name: YOLOv8m-CBAM}
+  v5s: {family: v5s, name: YOLOv5s}
+  v9c: {family: v9c, name: YOLOv9c}
+  rtdetr: {family: rtdetr, name: RT-DETR-L}
